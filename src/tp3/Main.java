@@ -42,17 +42,43 @@ public class Main {
         System.out.println("\n=== Book 3 (copy of Book 1) ===");
         book3.displayInfo();
 
-        // ===== Task 1: 
+        // ===== Task 1: test the validated pages attribute =====
         System.out.println("\n--- Task 1: testing pages ---");
         System.out.println("Book 1 pages: " + book1.getPages());
         book1.setPages(500);      // Accepted
         System.out.println("Book 1 pages after update: " + book1.getPages());
 
-        // ===== Task 2: 
-        Book book4 = new Book("one piece", "oda", 1800.0, 1999, 208);
+        // ===== Task 2: a fourth book using the parameterized constructor ONLY (no setters) =====
+        Book book4 = new Book("The Alchemist", "Paulo Coelho", 1800.0, 1988, 208);
         System.out.println("\n=== Book 4 (my favorite book) ===");
         book4.displayInfo();
 
+        // ===== Task 3: Full
+        System.out.println("\n--- Task 3: invalid values on book4 (must be rejected) ---");
+
+        book4.setPages(0);        
+        book4.displayInfo();     
+
+        book4.setPages(-10);     
+        book4.displayInfo();     
+
+        book4.setYear(2050);     
+        book4.displayInfo();     
+
+        System.out.println("\n--- Task 3: valid values on book4 (must be accepted) ---");
+
+        book4.setPages(250);     
+        book4.displayInfo();     
+
+        book4.setYear(1995);    
+        book4.displayInfo();      
+
+        // ===== Task 4: 
+     // Task 4
+        System.out.println("Book 1 is long ? " + book1.islong());
+        System.out.println("Book 2 is long ? " + book2.islong());
+        System.out.println("Book 3 is long ? " + book3.islong());
+        System.out.println("Book 4 is long ? " + book4.islong());
         // H. Static counter
         System.out.println("Total books created : " + Book.getBookCount());
     }

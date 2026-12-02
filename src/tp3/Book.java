@@ -2,19 +2,19 @@ package tp3;
 
 public class Book {
 
-    // 1. Attributes
+    
     private String title;
     private String author;
     private double price;
     private int year;
 
-    // ===== Task 1: Add a validated pages attribute
+    // ===== Task 1:
     private int pages;
 
-    // 2. Static Attribute (shared by all objects)
+   
     private static int bookCount = 0;
 
-    // 3. Default Constructor
+    
     public Book() {
         this.title = "Untitled";
         this.author = "Unknown";
@@ -25,10 +25,10 @@ public class Book {
         bookCount++;
     }
 
-    // 4. Parameterized Constructor (with validation)
-    // ===== Task 1: the constructor now accepts pages as well =====
+   
+   
     public Book(String title, String author, double price, int year, int pages) {
-        // Use setters to reuse validation logic
+        
         setTitle(title);
         setAuthor(author);
         setPrice(price);
@@ -39,7 +39,7 @@ public class Book {
 
     // 5. Copy Constructor
     public Book(Book other) {
-        // Task 1: copy pages too
+        // Task 1: 
         this(other.title, other.author, other.price, other.year, other.pages);
     }
 
@@ -85,7 +85,7 @@ public class Book {
         }
     }
 
-    // ===== Task 1: setPages
+    // ===== Task 1: 
     public void setPages(int pages) {
         if (pages > 0) {
             this.pages = pages;
@@ -100,7 +100,7 @@ public class Book {
         System.out.println("Author : " + author);
         System.out.println("Price : " + price + " DA");
         System.out.println("Year : " + year);
-        // ===== Task 1: displayInfo() 
+        // ===== Task 1: 
         System.out.println("Pages : " + pages);
         System.out.println("--------------------------");
     }
@@ -110,7 +110,13 @@ public class Book {
         return year >= 2020;
     }
 
-    // 10. Static behavior
+    // ===== Task 4: 
+    
+    public boolean islong() {
+        return pages > 300;
+    }
+
+    // 10. 
     public static void resetCounter() {
         bookCount = 0;
         System.out.println("Book counter has been reset.");
