@@ -1,13 +1,14 @@
 package tp3;
 
-
-
 public class Book {
 
+    // 1. Attributes
     private String title;
     private String author;
     private double price;
     private int year;
+
+    // ===== Task 1: Add a validated pages attribute
     private int pages;
 
     // 2. Static Attribute (shared by all objects)
@@ -19,23 +20,26 @@ public class Book {
         this.author = "Unknown";
         this.price = 1.0;
         this.year = 2026;
-        this.pages = 100;
+        // ===== Task 1: 
+        this.pages = 1;
         bookCount++;
     }
 
     // 4. Parameterized Constructor (with validation)
+    // ===== Task 1: the constructor now accepts pages as well =====
     public Book(String title, String author, double price, int year, int pages) {
         // Use setters to reuse validation logic
         setTitle(title);
         setAuthor(author);
         setPrice(price);
         setYear(year);
-        setPages(pages);
+        setPages(pages); // Task 1
         bookCount++;
     }
 
     // 5. Copy Constructor
     public Book(Book other) {
+        // Task 1: copy pages too
         this(other.title, other.author, other.price, other.year, other.pages);
     }
 
@@ -44,6 +48,7 @@ public class Book {
     public String getAuthor() { return author; }
     public double getPrice() { return price; }
     public int getYear() { return year; }
+    // ===== Task 1: getPages() =====
     public int getPages() { return pages; }
     public static int getBookCount() { return bookCount; }
 
@@ -80,6 +85,7 @@ public class Book {
         }
     }
 
+    // ===== Task 1: setPages
     public void setPages(int pages) {
         if (pages > 0) {
             this.pages = pages;
@@ -94,8 +100,9 @@ public class Book {
         System.out.println("Author : " + author);
         System.out.println("Price : " + price + " DA");
         System.out.println("Year : " + year);
+        // ===== Task 1: displayInfo() 
         System.out.println("Pages : " + pages);
-        System.out.println("----------------------------");
+        System.out.println("--------------------------");
     }
 
     // 9. Behavior with logic

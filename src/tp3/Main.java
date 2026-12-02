@@ -1,10 +1,10 @@
 package tp3;
 
-
-
 public class Main {
 
     public static void main(String[] args) {
+        // A. Create book1 via the PARAMETERIZED constructor
+        // (Task 1: the constructor now takes pages as the last argument)
         Book book1 = new Book("Clean Code", "Robert C. Martin", 3200.0, 2008, 464);
 
         // B. Create book2 via the DEFAULT constructor + setters
@@ -21,22 +21,20 @@ public class Main {
         book2.displayInfo();
 
         // D. Test VALIDATION -- these should be REJECTED
-        System.out.println("\n- - - Testing validation ---");
-        book1.setPrice(-500.0);  // Invalid price
-        book1.setYear(1200);     // Invalid year
-        book1.setTitle("");      // Invalid title
-        book1.setAuthor(null);   // Invalid author
-        book1.setPages(-5);      // Invalid pages
+        System.out.println("\n--- Testing validation ---");
+        book1.setPrice(-500.0);   // Invalid price
+        book1.setYear(1200);      // Invalid year
+        book1.setTitle("");       // Invalid title
+        book1.setAuthor(null);    // Invalid author
 
         // E. Valid changes should be accepted
-        book1.setPrice(2900.0);  // Accepted
-        book1.setPages(500);     // Accepted
-        System.out.println("\n=== Book 1 after valid updates ===");
+        book1.setPrice(2900.0);   // Accepted
+        System.out.println("\n=== Book 1 after valid price update ===");
         book1.displayInfo();
 
         // F. isRecent() behavior
-        System.out.println("Is Book 1 recent? " + book1.isRecent());
-        System.out.println("Is Book 2 recent? " + book2.isRecent());
+        System.out.println("Is Book 1 recent ? " + book1.isRecent());
+        System.out.println("Is Book 2 recent ? " + book2.isRecent());
 
         // G. Copy constructor
         Book book3 = new Book(book1);
@@ -44,8 +42,18 @@ public class Main {
         System.out.println("\n=== Book 3 (copy of Book 1) ===");
         book3.displayInfo();
 
+        // ===== Task 1: 
+        System.out.println("\n--- Task 1: testing pages ---");
+        System.out.println("Book 1 pages: " + book1.getPages());
+        book1.setPages(500);      // Accepted
+        System.out.println("Book 1 pages after update: " + book1.getPages());
+
+        // ===== Task 2: 
+        Book book4 = new Book("one piece", "oda", 1800.0, 1999, 208);
+        System.out.println("\n=== Book 4 (my favorite book) ===");
+        book4.displayInfo();
+
         // H. Static counter
-        System.out.println("Total books created: " + Book.getBookCount());
+        System.out.println("Total books created : " + Book.getBookCount());
     }
 }
-
